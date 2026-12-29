@@ -2,7 +2,7 @@
 
 Pathly finds job postings, ranks them against your background with reasons, and helps you through each application. It runs on your own computer.
 
-It is being built one feature at a time. So far you can add jobs by hand, list them, and edit or delete them. [SPEC.md](SPEC.md) describes the plan and tracks progress.
+It is being built one feature at a time. So far you can add jobs by hand, save the ones that interest you, and follow each application through its stages. [SPEC.md](SPEC.md) describes the plan and tracks progress.
 
 ## Run it
 

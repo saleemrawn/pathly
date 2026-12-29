@@ -4,6 +4,7 @@ const STATUS_BY_CODE = Object.freeze({
   BAD_REQUEST: 400,
   FORBIDDEN: 403,
   NOT_FOUND: 404,
+  CONFLICT: 409,
   INTERNAL: 500,
   DATABASE_UNAVAILABLE: 503,
 } as const satisfies Record<ErrorCode, number>);

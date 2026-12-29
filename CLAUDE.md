@@ -49,13 +49,14 @@ npm workspaces: `apps/web` (React, Vite), `apps/api` (Express 5, Prisma 7) and `
 
 ### Workspaces
 
-Every record belongs to a `Workspace`, and every query must be limited to one. Jobs are soft-deleted, so their queries also need `deletedAt: null`; `features/jobs/jobs.service.ts` adds both in `jobsOf`. A local installation has a single workspace with a fixed id, created on first use by `getCurrentWorkspace()`. The demo will have one per visitor. `apps/api/test/emptyDatabase.ts` deletes only workspaces, so new tables must either cascade from `Workspace` or be added there.
+Every record belongs to a `Workspace`, and every query must be limited to one. Jobs are soft-deleted, so their queries also need `deletedAt: null`; `features/jobs/jobs.service.ts` adds both in `jobsOf`, and `applicationsOf` builds on it. A local installation has a single workspace with a fixed id, created on first use by `getCurrentWorkspace()`. The demo will have one per visitor. `apps/api/test/emptyDatabase.ts` deletes only workspaces, so new tables must either cascade from `Workspace` or be added there.
 
 ### Web app
 
 - `app/routes.tsx` nests everything in `AppLayout`, then an error page, then `WorkspaceGate`. The gate shows the loading and "can't reach the server or database" screens, so pages inside it can assume both were reachable.
 - A page joins the menu by being added to `app/navItems.ts`, and only once its first feature exists.
 - Fetch through `getJson` in `shared/api/client.ts` with a shared Zod schema, inside a TanStack Query hook, and save with `sendJson` or `sendDelete`. Every failure is an `ApiError` with a code.
+- Jobs and applications show parts of each other, so a change to one must refresh the other's queries, whose root keys are in `shared/api/queryKeys.ts`. The `applications` feature imports from `jobs`, never the reverse.
 - Show fetched data through `QueryGate`, which handles the loading, problem and "not found" screens.
 - Forms use `react-hook-form` with a Zod schema that turns the typed text into the shared input type (`features/jobs/jobForm.ts`), and `useUnsavedChanges`.
 - Wrap each page in `Page`, which sets its heading and the browser tab's title.

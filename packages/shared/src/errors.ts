@@ -4,6 +4,7 @@ export const ERROR_CODES = [
   'BAD_REQUEST',
   'FORBIDDEN',
   'NOT_FOUND',
+  'CONFLICT',
   'DATABASE_UNAVAILABLE',
   'INTERNAL',
 ] as const;

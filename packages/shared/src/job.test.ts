@@ -154,10 +154,21 @@ describe('what the API returns', () => {
     id: '0190a5c0-0000-7000-8000-000000000001',
     createdAt: '2026-12-29T10:00:00.000Z',
     updatedAt: '2026-12-29T10:00:00.000Z',
+    application: null,
   };
 
   test('is a job with its id and dates', () => {
     expect(jobSchema.parse(SAVED)).toEqual(SAVED);
+  });
+
+  test('says where the application stands once the job is saved', () => {
+    const application = {
+      id: '0190a5c0-0000-7000-8000-0000000000b1',
+      stage: 'interviewing',
+      closedAs: 'rejected',
+    };
+
+    expect(jobSchema.parse({ ...SAVED, application }).application).toEqual(application);
   });
 
   test('has no description in a summary', () => {

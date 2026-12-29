@@ -1,5 +1,7 @@
 import type { Job, JobInput } from '@pathly/shared';
 import { http, HttpResponse } from 'msw';
+import { applicationHandlers } from './applicationHandlers';
+import { notFound } from './responses';
 import { server } from './server';
 
 export const JOBS_PATH = '*/api/jobs';
@@ -23,6 +25,7 @@ export const JOB: Job = {
   applyUrl: 'https://acme.example/jobs/1',
   createdAt: '2026-12-29T10:00:00.000Z',
   updatedAt: '2026-12-29T10:00:00.000Z',
+  application: null,
 };
 
 /** A job whose posting states nothing but its title and company. */
@@ -47,19 +50,12 @@ export const SPARSE_JOB: Job = {
 
 export const NEW_JOB_ID = '0190a5c0-0000-7000-8000-0000000000a3';
 
-const notFound = () =>
-  HttpResponse.json({ error: { code: 'NOT_FOUND', message: 'No such job.' } }, { status: 404 });
-
-/** Answers as the API does when it cannot reach its database. */
-export const databaseProblem = () =>
-  HttpResponse.json(
-    { error: { code: 'DATABASE_UNAVAILABLE', message: 'The database is unavailable.' } },
-    { status: 503 },
-  );
-
-/** Answers as the API does, from memory. Returns what was sent to be saved. */
+/** Answers as the API does, for jobs and applications, from memory. Returns what was sent to be saved. */
 export function serveJobs(initial: readonly Job[] = []): { saved: JobInput[] } {
   let jobs = [...initial];
+  const change = (changed: Job) => {
+    jobs = jobs.map((other) => (other.id === changed.id ? changed : other));
+  };
   const saved: JobInput[] = [];
   const now = new Date().toISOString();
 
@@ -70,7 +66,13 @@ export function serveJobs(initial: readonly Job[] = []): { saved: JobInput[] } {
     http.post(JOBS_PATH, async ({ request }) => {
       const input = (await request.json()) as JobInput;
       saved.push(input);
-      const job: Job = { ...input, id: NEW_JOB_ID, createdAt: now, updatedAt: now };
+      const job: Job = {
+        ...input,
+        id: NEW_JOB_ID,
+        createdAt: now,
+        updatedAt: now,
+        application: null,
+      };
       jobs = [job, ...jobs];
       return HttpResponse.json(job, { status: 201 });
     }),
@@ -84,7 +86,7 @@ export function serveJobs(initial: readonly Job[] = []): { saved: JobInput[] } {
       if (!job) return notFound();
       saved.push(input);
       const changed: Job = { ...job, ...input, updatedAt: now };
-      jobs = jobs.map((other) => (other.id === job.id ? changed : other));
+      change(changed);
       return HttpResponse.json(changed);
     }),
     http.delete(JOB_PATH, ({ params }) => {
@@ -92,6 +94,7 @@ export function serveJobs(initial: readonly Job[] = []): { saved: JobInput[] } {
       jobs = jobs.filter(({ id }) => id !== params.id);
       return new HttpResponse(null, { status: 204 });
     }),
+    ...applicationHandlers(() => jobs, change),
   );
   return { saved };
 }

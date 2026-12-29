@@ -1,5 +1,6 @@
 import type { Job } from '@pathly/shared';
-import { formatDate, formatSalary, toLocalDate } from '../format';
+import { formatDate, toLocalDate } from '@/shared/utils/dates';
+import { formatSalary } from '../format';
 import {
   EMPLOYMENT_TYPE_LABELS,
   EXPERIENCE_LEVEL_LABELS,

@@ -1,5 +1,12 @@
 import type { Job, JobInput, JobSummary } from '@pathly/shared';
-import type { Job as JobRow } from '../../generated/prisma/client.js';
+import type { Prisma } from '../../generated/prisma/client.js';
+
+/** What to fetch with a job, so that the mappers below can describe it. */
+export const JOB_INCLUDE = {
+  application: { select: { id: true, stage: true, closedAs: true } },
+} as const satisfies Prisma.JobInclude;
+
+type JobRow = Prisma.JobGetPayload<{ include: typeof JOB_INCLUDE }>;
 
 const DATE_LENGTH = 'YYYY-MM-DD'.length;
 
@@ -42,6 +49,7 @@ export function toJobSummary(row: Omit<JobRow, 'description'>): JobSummary {
     applyUrl: row.applyUrl,
     createdAt: row.createdAt.toISOString(),
     updatedAt: row.updatedAt.toISOString(),
+    application: row.application,
   };
 }
 

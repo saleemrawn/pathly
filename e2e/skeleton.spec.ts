@@ -14,9 +14,9 @@ test('opens an empty Home page with a menu that lists the pages built so far', a
   await page.goto('/');
 
   await expect(home(page)).toBeVisible();
-  await expect(page.getByText('Nothing needs your attention')).toBeVisible();
+  await expect(page.getByText('Nothing to show yet')).toBeVisible();
   const menu = page.getByRole('navigation', { name: 'Main' }).getByRole('list');
-  await expect(menu.getByRole('link')).toHaveText(['Home', 'All postings']);
+  await expect(menu.getByRole('link')).toHaveText(['Home', 'Applications', 'All postings']);
   expect(problems).toEqual([]);
 });
 

@@ -13,9 +13,11 @@ datasource db {
 
 /// One in a local installation, one per visitor in the demo. Every other record belongs to one.
 model Workspace {
-  id        String   @id @db.Uuid
-  createdAt DateTime @default(now()) @db.Timestamptz(3)
-  jobs      Job[]
+  id                String             @id @db.Uuid
+  createdAt         DateTime           @default(now()) @db.Timestamptz(3)
+  jobs              Job[]
+  applications      Application[]
+  applicationEvents ApplicationEvent[]
 }
 
 enum WorkArrangement {
@@ -75,6 +77,55 @@ model Job {
   updatedAt         DateTime         @updatedAt @db.Timestamptz(3)
   /// Set when the user deletes the job, which hides it everywhere. The row is kept.
   deletedAt         DateTime?        @db.Timestamptz(3)
+  application       Application?
 
   @@index([workspaceId, createdAt])
+}
+
+enum ApplicationStage {
+  saved
+  preparing
+  applied
+  interviewing
+  offer
+  accepted
+}
+
+enum CloseReason {
+  rejected
+  withdrawn
+  noResponse
+}
+
+/// Tracks a job that the user saved (SPEC.md section 6.1).
+model Application {
+  id          String             @id @default(uuid(7)) @db.Uuid
+  workspaceId String             @db.Uuid
+  workspace   Workspace          @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  jobId       String             @unique @db.Uuid
+  job         Job                @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  /// Kept when the application is closed, so that reopening returns to it.
+  stage       ApplicationStage   @default(saved)
+  /// Null while the application is open.
+  closedAs    CloseReason?
+  createdAt   DateTime           @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime           @updatedAt @db.Timestamptz(3)
+  events      ApplicationEvent[]
+
+  @@index([workspaceId])
+}
+
+/// Where an application stood after it was saved, moved, closed or reopened. Only ever added to.
+model ApplicationEvent {
+  id            String           @id @default(uuid(7)) @db.Uuid
+  workspaceId   String           @db.Uuid
+  workspace     Workspace        @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  applicationId String           @db.Uuid
+  application   Application      @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  stage         ApplicationStage
+  closedAs      CloseReason?
+  occurredAt    DateTime         @default(now()) @db.Timestamptz(3)
+
+  @@index([workspaceId])
+  @@index([applicationId, occurredAt])
 }

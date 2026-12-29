@@ -8,7 +8,7 @@ export function AddJobPage() {
       <p className="mt-2 text-ink-muted">
         Only the title and company are required. Leave out anything the posting doesn’t state.
       </p>
-      <JobForm initialValues={EMPTY_JOB_FORM} submitLabel="Save job" cancelTo="/postings" />
+      <JobForm initialValues={EMPTY_JOB_FORM} submitLabel="Add job" cancelTo="/postings" />
     </Page>
   );
 }

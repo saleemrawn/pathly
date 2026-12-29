@@ -7,7 +7,7 @@ interface UpcomingSection {
   icon: LucideIcon;
 }
 
-/** What the page lists once applications are tracked (SPEC.md section 3.4). */
+/** What the page will list once there are reminders (SPEC.md sections 3.4 and 6.2). */
 const UPCOMING_SECTIONS: readonly UpcomingSection[] = Object.freeze([
   {
     title: 'Follow-ups due',
@@ -30,9 +30,9 @@ export function HomePage() {
   return (
     <Page title="Home">
       <section className="mt-6 max-w-2xl rounded-xl border border-line bg-surface p-6 md:p-8">
-        <h2 className="text-lg font-semibold">Nothing needs your attention</h2>
+        <h2 className="text-lg font-semibold">Nothing to show yet</h2>
         <p className="mt-1 text-ink-muted">
-          Once you’re tracking applications, this page will show:
+          A later version of Pathly will list what needs your attention here:
         </p>
         <ul className="mt-6 space-y-5">
           {UPCOMING_SECTIONS.map(({ title, description, icon: Icon }) => (

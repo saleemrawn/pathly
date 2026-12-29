@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router';
 import { Button, ConfirmDialog } from '@/shared/ui';
 import { jobKey, useDeleteJob } from '../queries';
 
-export function DeleteJobButton({ job }: { job: Pick<Job, 'id' | 'title' | 'company'> }) {
+export function DeleteJobButton({ job }: { job: Job }) {
   const [isAsking, setIsAsking] = useState(false);
   const { mutate, reset, isPending, error } = useDeleteJob(job.id);
   const queryClient = useQueryClient();
@@ -37,7 +37,9 @@ export function DeleteJobButton({ job }: { job: Pick<Job, 'id' | 'title' | 'comp
           onCancel={cancel}
           onConfirm={() => mutate(undefined, { onSuccess: () => void leave() })}
         >
-          “{job.title}” at {job.company} will disappear from Pathly. You can’t undo this in the app.
+          “{job.title}” at {job.company} will disappear from Pathly
+          {job.application !== null && ', together with your application and its history'}. You
+          can’t undo this in the app.
         </ConfirmDialog>
       )}
     </>

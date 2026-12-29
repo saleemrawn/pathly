@@ -42,7 +42,13 @@ describe('jobFormSchema', () => {
     ['every detail', JOB],
     ['few details', SPARSE_JOB],
   ])('gives back the same job after editing nothing, with %s', (_case, job) => {
-    const { id: _id, createdAt: _createdAt, updatedAt: _updatedAt, ...input } = job;
+    const {
+      id: _id,
+      createdAt: _createdAt,
+      updatedAt: _updatedAt,
+      application: _application,
+      ...input
+    } = job;
 
     expect(jobFormSchema.parse(toFormValues(job))).toEqual(input);
   });

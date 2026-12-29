@@ -2,16 +2,9 @@ import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event';
 import { delay, http, HttpResponse } from 'msw';
 import { describe, expect, test } from 'vitest';
-import {
-  databaseProblem,
-  JOB,
-  JOB_PATH,
-  JOBS_PATH,
-  NEW_JOB_ID,
-  serveJobs,
-  SPARSE_JOB,
-} from '@/test/jobsApi';
+import { JOB, JOB_PATH, JOBS_PATH, NEW_JOB_ID, serveJobs, SPARSE_JOB } from '@/test/jobsApi';
 import { renderApp } from '@/test/renderApp';
+import { databaseProblem } from '@/test/responses';
 import { server } from '@/test/server';
 
 const JOB_URL = `/postings/${JOB.id}`;
@@ -75,7 +68,7 @@ describe('adding a job', () => {
     await userEvent.selectOptions(field('Currency'), 'GBP');
     await userEvent.selectOptions(field('Per'), 'Day');
     await userEvent.type(field('Description'), 'One{Enter}Two');
-    await userEvent.click(button('Save job'));
+    await userEvent.click(button('Add job'));
 
     await findPage('Developer');
     expect(saved).toEqual([
@@ -104,7 +97,7 @@ describe('adding a job', () => {
     await userEvent.type(field(/^Company/), 'Globex');
     await userEvent.type(field('Link to the posting'), 'globex.example');
     await userEvent.type(field('Minimum'), '70k');
-    await userEvent.click(button('Save job'));
+    await userEvent.click(button('Add job'));
 
     await waitFor(() => expect(field(/^Job title/)).toHaveFocus());
     expect(field(/^Job title/)).toBeInvalid();
@@ -118,7 +111,7 @@ describe('adding a job', () => {
     await openEmptyForm();
     await userEvent.type(field('Minimum'), '900');
     await userEvent.type(field('Maximum'), '100');
-    await userEvent.click(button('Save job'));
+    await userEvent.click(button('Add job'));
     await waitFor(() => expect(field('Maximum')).toBeInvalid());
 
     await userEvent.clear(field('Minimum'));
@@ -133,12 +126,12 @@ describe('adding a job', () => {
     await userEvent.type(field(/^Job title/), 'Developer');
     await userEvent.type(field(/^Company/), 'Globex');
 
-    await userEvent.click(button('Save job'));
+    await userEvent.click(button('Add job'));
     await waitFor(() =>
       expect(screen.getByRole('alert')).toHaveTextContent('Pathly can’t reach its database'),
     );
     expect(field(/^Job title/)).toHaveValue('Developer');
-    await userEvent.click(button('Save job'));
+    await userEvent.click(button('Add job'));
 
     expect(await findPage('Developer')).toBeInTheDocument();
   });
@@ -239,7 +232,7 @@ describe('leaving while a job is being saved', () => {
     );
     await userEvent.type(field(/^Job title/), 'Developer');
     await userEvent.type(field(/^Company/), 'Globex{Enter}');
-    await waitFor(() => expect(button('Save job')).toHaveAttribute('aria-disabled', 'true'));
+    await waitFor(() => expect(button('Add job')).toHaveAttribute('aria-disabled', 'true'));
     await userEvent.click(screen.getByRole('link', { name: 'Home' }));
     return busy.end;
   };

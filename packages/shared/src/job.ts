@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { applicationStatusSchema } from './applicationStatus.js';
 
 export const WORK_ARRANGEMENTS = ['remote', 'hybrid', 'onsite'] as const;
 export const EMPLOYMENT_TYPES = [
@@ -146,6 +147,8 @@ export const jobSchema = jobFieldsSchema.extend({
   postedOn: z.iso.date().nullable(),
   createdAt: z.iso.datetime(),
   updatedAt: z.iso.datetime(),
+  /** Null until the user saves the job, which starts an application. */
+  application: applicationStatusSchema.extend({ id: z.uuid() }).nullable(),
 });
 
 export type Job = z.infer<typeof jobSchema>;

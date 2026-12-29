@@ -8,6 +8,7 @@ export { Page } from './Page';
 export { ProblemMessage } from './ProblemMessage';
 export { QueryGate } from './QueryGate';
 export { SelectField, type SelectOption } from './SelectField';
+export { StageBadge } from './StageBadge';
 export { TextAreaField } from './TextAreaField';
 export { TextField } from './TextField';
 export { usePageTitle } from './usePageTitle';

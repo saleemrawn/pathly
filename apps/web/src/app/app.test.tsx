@@ -8,14 +8,14 @@ import { breakDatabase, server, WORKSPACE_PATH } from '@/test/server';
 const findHome = () => screen.findByRole('heading', { level: 1, name: 'Home' });
 
 describe('navigation', () => {
-  test('lists only the pages that exist: Home and All postings', async () => {
+  test('lists only the pages that exist', async () => {
     renderApp();
     await findHome();
 
     const menu = within(screen.getByRole('navigation', { name: 'Main' })).getByRole('list');
     const links = within(menu).getAllByRole('link');
 
-    expect(links.map((link) => link.textContent)).toEqual(['Home', 'All postings']);
+    expect(links.map((link) => link.textContent)).toEqual(['Home', 'Applications', 'All postings']);
     expect(links[0]).toHaveAttribute('aria-current', 'page');
     expect(links[1]).not.toHaveAttribute('aria-current');
   });
@@ -35,7 +35,7 @@ describe('Home', () => {
     renderApp();
     await findHome();
 
-    expect(screen.getByText('Nothing needs your attention')).toBeInTheDocument();
+    expect(screen.getByText('Nothing to show yet')).toBeInTheDocument();
     expect(screen.getAllByRole('listitem').map((item) => item.textContent)).toEqual(
       expect.arrayContaining([
         expect.stringContaining('Follow-ups'),

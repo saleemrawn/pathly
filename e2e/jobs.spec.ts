@@ -1,20 +1,6 @@
-import { expect, test, type Page, type TestInfo } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 import { expectAccessible } from './accessibility';
-
-/** Jobs stay in the database for the whole run, so every test names its own. */
-const nameJob = (title: string, { project, retry }: TestInfo) =>
-  `${title} (${project.name} ${retry})`;
-
-const heading = (page: Page, name: string) => page.getByRole('heading', { level: 1, name });
-const menu = (page: Page) => page.getByRole('navigation', { name: 'Main' });
-
-async function addJob(page: Page, title: string, company = 'Acme'): Promise<void> {
-  await page.goto('/postings/new');
-  await page.getByLabel('Job title').fill(title);
-  await page.getByLabel('Company').fill(company);
-  await page.getByRole('button', { name: 'Save job' }).click();
-  await expect(heading(page, title)).toBeVisible();
-}
+import { addJob, heading, menu, nameJob } from './jobs';
 
 test('adds, finds, edits and deletes a job by keyboard', async ({ page }, testInfo) => {
   const title = nameJob('Full-stack Developer', testInfo);
@@ -40,7 +26,7 @@ test('adds, finds, edits and deletes a job by keyboard', async ({ page }, testIn
   await page.getByLabel('Currency').selectOption('EUR');
   await page.getByLabel('Per', { exact: true }).selectOption('Year');
   await page.getByLabel('Description').fill('First line\nSecond line');
-  await page.getByRole('button', { name: 'Save job' }).press('Enter');
+  await page.getByRole('button', { name: 'Add job' }).press('Enter');
 
   await expect(heading(page, title)).toBeVisible();
   await expect(page.getByText('From €70,000 a year')).toBeVisible();
@@ -120,7 +106,7 @@ test('refuses a date that is only half typed', async ({ page }) => {
   await date.focus();
   await page.keyboard.type('12');
 
-  await page.getByRole('button', { name: 'Save job' }).click();
+  await page.getByRole('button', { name: 'Add job' }).click();
 
   await expect(page.getByText('Enter the whole date, or clear it.')).toBeVisible();
   await expect(date).toBeFocused();
@@ -158,7 +144,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await expectAccessible(page);
 
     await page.goto('/postings/new');
-    await page.getByRole('button', { name: 'Save job' }).click();
+    await page.getByRole('button', { name: 'Add job' }).click();
     await expect(page.getByText('Enter the job title.')).toBeVisible();
     await expectAccessible(page);
   });

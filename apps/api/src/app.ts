@@ -4,6 +4,7 @@ import { config } from './core/config.js';
 import { errorHandler, notFoundHandler } from './core/middleware/errorHandler.js';
 import { localOnly, sameSiteOnly } from './core/middleware/localOnly.js';
 import { webApp } from './core/middleware/webApp.js';
+import { applicationsRouter } from './features/applications/index.js';
 import { healthRouter } from './features/health/index.js';
 import { jobsRouter } from './features/jobs/index.js';
 import { workspaceRouter } from './features/workspace/index.js';
@@ -41,6 +42,7 @@ export function createApp({ webDir }: AppOptions = {}): Express {
   const api = express
     .Router()
     .use(noStore, sameSiteOnly, express.json({ limit: MAX_JSON_SIZE }))
+    .use('/applications', applicationsRouter)
     .use('/health', healthRouter)
     .use('/jobs', jobsRouter)
     .use('/workspace', workspaceRouter)

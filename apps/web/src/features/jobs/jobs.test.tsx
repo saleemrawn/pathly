@@ -2,8 +2,9 @@ import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http } from 'msw';
 import { describe, expect, test } from 'vitest';
-import { databaseProblem, JOB, JOBS_PATH, serveJobs, SPARSE_JOB } from '@/test/jobsApi';
+import { JOB, JOBS_PATH, serveJobs, SPARSE_JOB } from '@/test/jobsApi';
 import { renderApp } from '@/test/renderApp';
+import { databaseProblem } from '@/test/responses';
 import { server } from '@/test/server';
 
 const JOB_URL = `/postings/${JOB.id}`;

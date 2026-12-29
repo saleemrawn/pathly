@@ -247,9 +247,11 @@ The humanizer rules are MIT-licensed. The app includes a shortened version suite
 
 Saved → Preparing → Applied → Interviewing → Offer → Accepted
 
-An application can also be closed from any stage as Rejected, Withdrawn or No response, and can be reopened.
+An application can move to any stage, forwards or backwards. It can also be closed from any stage as Rejected, Withdrawn or No response. A closed application keeps its stage, and returns to it when reopened.
 
-The tracker has a board and a sortable table. Cards can be moved by dragging, keyboard or menu. Each application has a timeline of stage changes, notes, documents, contacts, interviews and follow-ups. History is added to, never overwritten; the date of an event can be corrected.
+An application that never left Saved can be removed, for a job saved by mistake; the posting stays. Any other application has a history, so it can only be closed. Deleting a job also hides its application.
+
+The tracker has a board and a sortable table. The table starts with open applications, and can show closed ones or all of them. Accepted applications count as open. Cards can be moved by dragging, keyboard or menu. Each application has a timeline of stage changes, notes, documents, contacts, interviews and follow-ups. History is added to, never overwritten; the date of an event can be corrected.
 
 ### 6.2 Reminders
 
@@ -454,7 +456,7 @@ If a feature proves too big to review in one sitting, it is split. The order can
 | ---- | ------------------------------------- | ----------------------------------------------------------------------------------------------------- |
 | ☑    | 1.1 App skeleton                      | One command starts the app; an empty home page opens in the browser, with a menu that lists only Home |
 | ☑    | 1.2 Add a job by form                 | Enter a job, see it in "All postings", open it, edit it and delete it                                 |
-| ☐    | 1.3 Applications and stages           | Save a job, move it through the stages, close and reopen it, sort the table                           |
+| ☑    | 1.3 Applications and stages           | Save a job, move it through the stages, close and reopen it, sort the table                           |
 | ☐    | 1.4 Board                             | Move cards by dragging, keyboard and menu                                                             |
 | ☐    | 1.5 Timeline, notes and contacts      | See an application's history; add notes and people                                                    |
 | ☐    | 1.6 Backup and restore                | Back up, change something, restore, and see the earlier data                                          |

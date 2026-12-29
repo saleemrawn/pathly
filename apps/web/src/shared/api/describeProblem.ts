@@ -24,6 +24,11 @@ export function describeProblem(error: Error): Problem {
         title: 'This no longer exists',
         advice: 'It may have been deleted in another tab.',
       };
+    case 'CONFLICT':
+      return {
+        title: 'This changed in the meantime',
+        advice: 'It may have been changed in another tab. Check how it stands now, then try again.',
+      };
     default:
       return {
         title: 'Something went wrong',
