@@ -79,14 +79,14 @@ test('sorts the table and keeps the order after opening an application', async (
   await expect(inThisRun).toHaveText([first, last]); // The latest change comes first.
 
   const jobHeading = page.getByRole('button', { name: 'Job', exact: true });
+  const jobColumn = page.getByRole('columnheader', { name: 'Job' });
   await jobHeading.press('Enter');
+  // The rows were already in this order, so only the heading shows that the table was sorted.
+  await expect(jobColumn).toHaveAttribute('aria-sort', 'ascending');
   await expect(inThisRun).toHaveText([first, last]);
   await jobHeading.press('Enter');
   await expect(inThisRun).toHaveText([last, first]);
-  await expect(page.getByRole('columnheader', { name: 'Job' })).toHaveAttribute(
-    'aria-sort',
-    'descending',
-  );
+  await expect(jobColumn).toHaveAttribute('aria-sort', 'descending');
 
   await inThisRun.first().click();
   await expect(heading(page, last)).toBeVisible();

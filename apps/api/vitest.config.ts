@@ -11,7 +11,11 @@ export default defineConfig({
   },
   test: {
     include: ['src/**/*.test.ts'],
-    env: { NODE_ENV: 'test' },
+    env: {
+      NODE_ENV: 'test',
+      // Set here so that the tests don't depend on the addresses in the developer's own .env.
+      ALLOWED_ORIGINS: 'http://localhost:4000,http://127.0.0.1:4000',
+    },
     globalSetup: ['./test/global-setup.ts'],
     setupFiles: ['./test/setup.ts'],
     // Every test file shares one database that is emptied between tests.

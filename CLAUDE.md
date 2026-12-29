@@ -14,21 +14,23 @@ Run from the repository root.
 npm run dev            # API on 4000 and Vite on 5173; open http://localhost:5173
 npm run db:migrate     # create and apply a migration after editing schema.prisma
 npm run build          # shared, then api, then web
-npm test               # unit and API tests in every workspace
-npm run test:coverage  # fails below 80%
-npm run test:e2e       # Playwright; builds the app and serves it on 4100
+scripts/with-test-db.sh npm test               # unit and API tests in every workspace
+scripts/with-test-db.sh npm run test:coverage  # fails below 80%
+scripts/with-test-db.sh npm run test:e2e       # Playwright; builds the app and serves it on 4100
 npm run lint
 npm run typecheck
 npm run format:check
 docker compose up --build   # the app as users run it, on http://localhost:4000
 
 # One test file or test
-npm test -w @pathly/api -- src/core/db.test.ts -t "never answers"
+scripts/with-test-db.sh npm test -w @pathly/api -- src/core/db.test.ts -t "never answers"
 npm test -w @pathly/web -- src/app/app.test.tsx -t "lists only"
-npm run test:e2e -- --project=phone -g "missing page"
+scripts/with-test-db.sh npm run test:e2e -- --project=phone -g "missing page"
 ```
 
-Development needs PostgreSQL and `apps/api/.env`, copied from `.env.example`. API and browser tests need `DATABASE_URL_TEST` and **empty that database**. The API and browser tests share it, so don't run them at the same time.
+Development needs PostgreSQL and `apps/api/.env`, copied from `.env.example`. API and browser tests need `DATABASE_URL_TEST` and **empty that database**.
+
+**Always run API and browser tests through `scripts/with-test-db.sh`.** It starts a temporary PostgreSQL server, sets `DATABASE_URL_TEST` to an empty database on it, runs the command you give it (the tests apply the migrations), and then stops and deletes the server, even if the tests fail. It needs PostgreSQL's server programs on the `PATH`, but no running server, so it also works in a sandbox that can't reach `localhost:5432`. Still don't run the API and browser tests at the same time: both regenerate the Prisma client.
 
 ## Architecture
 
