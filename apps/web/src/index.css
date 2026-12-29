@@ -1,0 +1,53 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/figtree';
+
+/*
+ * Colours are named by role, so a component says `bg-surface` or `text-ink-muted` once and
+ * follows the system's light or dark setting. To change the look, change the values below.
+ */
+@theme inline {
+  --font-sans: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-canvas: var(--pathly-canvas);
+  --color-surface: var(--pathly-surface);
+  --color-ink: var(--pathly-ink);
+  --color-ink-muted: var(--pathly-ink-muted);
+  --color-line: var(--pathly-line);
+  --color-accent: var(--pathly-accent);
+  --color-accent-soft: var(--pathly-accent-soft);
+  --color-on-accent: var(--pathly-on-accent);
+}
+
+:root {
+  color-scheme: light dark;
+  --pathly-canvas: #f3f5f5;
+  --pathly-surface: #ffffff;
+  --pathly-ink: #16201f;
+  --pathly-ink-muted: #55625f;
+  --pathly-line: #dbe1df;
+  --pathly-accent: #0b6e63;
+  --pathly-accent-soft: #dcefeb;
+  --pathly-on-accent: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --pathly-canvas: #101615;
+    --pathly-surface: #18201f;
+    --pathly-ink: #e7eeec;
+    --pathly-ink-muted: #9db0ab;
+    --pathly-line: #2a3533;
+    --pathly-accent: #5fcdbb;
+    --pathly-accent-soft: #17332f;
+    --pathly-on-accent: #06201c;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+}

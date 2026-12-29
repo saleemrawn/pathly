@@ -1,0 +1,18 @@
+// Data model: SPEC.md section 9.5. All ids are UUIDs; all timestamps are UTC.
+
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// One in a local installation, one per visitor in the demo. Every other record belongs to one.
+model Workspace {
+  id        String   @id @db.Uuid
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+}

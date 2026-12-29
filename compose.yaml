@@ -1,0 +1,38 @@
+# Runs Pathly on this computer: `docker compose up`, then open http://localhost:4000.
+name: pathly
+
+services:
+  database:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: pathly
+      POSTGRES_USER: pathly
+      # Not a secret: the database has no `ports`, so it is not published to your network.
+      POSTGRES_PASSWORD: pathly
+    volumes:
+      # Your data. `docker compose down` keeps it; adding `--volumes` DELETES it.
+      - data:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD', 'pg_isready', '--host=127.0.0.1', '--username=pathly', '--dbname=pathly']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  app:
+    build: .
+    init: true
+    environment:
+      DATABASE_URL: postgresql://pathly:pathly@database:5432/pathly
+      # Inside its container the app must accept connections from Docker. `ports` limits who can
+      # reach it from outside.
+      HOST: 0.0.0.0
+      PORT: 4000
+    ports:
+      # Keep 127.0.0.1: Pathly has no sign-in, and without it your whole network could open the app.
+      - '127.0.0.1:4000:4000'
+    depends_on:
+      database:
+        condition: service_healthy
+
+volumes:
+  data:

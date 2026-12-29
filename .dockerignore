@@ -1,0 +1,14 @@
+# Everything is left out except what the build needs, so personal files can never be copied in.
+*
+!package.json
+!package-lock.json
+!tsconfig.base.json
+!apps
+!packages
+**/node_modules
+**/dist
+**/coverage
+**/*.tsbuildinfo
+**/.env
+**/.env.*
+apps/api/src/generated
