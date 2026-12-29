@@ -6,6 +6,7 @@ export { Logo } from './Logo';
 export { Modal } from './Modal';
 export { Page } from './Page';
 export { ProblemMessage } from './ProblemMessage';
+export { ProblemText } from './ProblemText';
 export { QueryGate } from './QueryGate';
 export { SelectField, type SelectOption } from './SelectField';
 export { StageBadge } from './StageBadge';

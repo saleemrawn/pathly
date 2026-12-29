@@ -43,9 +43,9 @@ export function readView(params: URLSearchParams): TableView {
   return { show: filterSchema.parse(params.get('show')), sort, direction };
 }
 
-/** Writes the view as the end of an address. */
+/** Writes the view as the end of an address, which also keeps the page on the table. */
 export function writeView(view: TableView): string {
-  return `?${new URLSearchParams({ ...view }).toString()}`;
+  return `?${new URLSearchParams({ view: 'table', ...view }).toString()}`;
 }
 
 /** Sorts by a column, or turns the order around if the table is already sorted by it. */

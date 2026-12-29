@@ -11,6 +11,7 @@
     "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
+    "@atlaskit/pragmatic-drag-and-drop": "^4.0.2",
     "@fontsource-variable/figtree": "^5.3.0",
     "@hookform/resolvers": "^7.1.0",
     "@pathly/shared": "*",

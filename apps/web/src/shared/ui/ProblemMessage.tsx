@@ -1,5 +1,4 @@
-import { describeProblem } from '@/shared/api/describeProblem';
-import { classNames } from '@/shared/utils/classNames';
+import { ProblemText } from './ProblemText';
 
 interface ProblemMessageProps {
   /** Why the last attempt failed, or null when there is nothing to report. */
@@ -9,14 +8,5 @@ interface ProblemMessageProps {
 
 /** Explains a failed action beside its button. The region is always there, so it is announced. */
 export function ProblemMessage({ error, className }: ProblemMessageProps) {
-  const problem = error && describeProblem(error);
-  return (
-    <div role="alert">
-      {problem && (
-        <p className={classNames('text-danger', className)}>
-          <span className="font-semibold">{problem.title}.</span> {problem.advice}
-        </p>
-      )}
-    </div>
-  );
+  return <div role="alert">{error && <ProblemText error={error} className={className} />}</div>;
 }

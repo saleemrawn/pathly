@@ -53,6 +53,7 @@ test('follows an application through its stages by keyboard', async ({ page }, t
   await menu(page).getByRole('link', { name: 'Applications' }).press('Enter');
   await expect(heading(page, 'Applications')).toBeVisible();
   await expect(page.getByRole('link', { name: title })).toBeHidden();
+  await page.getByRole('link', { name: 'Table' }).press('Enter');
   await page.getByRole('link', { name: /^Closed/ }).press('Enter');
   await page.getByRole('link', { name: title }).press('Enter');
 
@@ -72,7 +73,7 @@ test('sorts the table and keeps the order after opening an application', async (
   const last = nameJob('Zebra Keeper', testInfo);
   await addApplication(page, last);
   await addApplication(page, first);
-  await page.goto('/applications');
+  await page.goto('/applications?view=table');
   const ours = page.getByRole('rowheader').getByRole('link', { name: /Keeper/ });
   const inThisRun = ours.filter({ hasText: `(${testInfo.project.name} ${testInfo.retry})` });
   await expect(inThisRun).toHaveText([first, last]); // The latest change comes first.
@@ -107,7 +108,7 @@ test('undoes a save, and hides the application of a deleted job', async ({ page 
   await expect(page.getByRole('dialog')).toContainText('your application and its history');
   await page.getByRole('button', { name: 'Delete job' }).click();
   await expect(heading(page, 'All postings')).toBeVisible();
-  await page.goto('/applications?show=all');
+  await page.goto('/applications?view=table&show=all');
   await expect(heading(page, 'Applications')).toBeVisible();
   await expect(page.getByRole('link', { name: title })).toBeHidden();
 });
@@ -121,7 +122,7 @@ test('fits long words on the screen', async ({ page }, testInfo) => {
   await page.getByRole('button', { name: 'No response' }).click();
   await expect(page.getByRole('button', { name: 'Reopen' })).toBeVisible();
 
-  for (const path of [page.url(), '/applications?show=closed', '/postings']) {
+  for (const path of [page.url(), '/applications?view=table&show=closed', '/postings']) {
     await page.goto(path);
     await expect(page.getByRole('link', { name: 'Add job' })).toBeVisible();
     await expect(page.getByText('No response').first()).toBeVisible();
@@ -143,7 +144,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await expect(page.getByRole('button', { name: 'Reopen' })).toBeVisible();
     await expectAccessible(page);
 
-    await page.goto('/applications?show=all');
+    await page.goto('/applications?view=table&show=all');
     await expect(page.getByRole('table')).toBeVisible();
     await expectAccessible(page);
 

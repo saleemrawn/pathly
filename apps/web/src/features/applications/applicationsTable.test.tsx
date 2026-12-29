@@ -37,7 +37,7 @@ const titles = () => links().map((link) => link.textContent);
 
 async function openTable(end = '') {
   serveJobs([SAVED, OFFERED, REJECTED]);
-  renderApp(`/applications${end}`);
+  renderApp(`/applications?view=table${end}`);
   await screen.findByRole('table');
 }
 
@@ -83,7 +83,7 @@ test('sorts by a heading, and turns the order around', async () => {
 });
 
 test('takes the filter and the order from the address', async () => {
-  await openTable('?show=all&sort=job&direction=desc');
+  await openTable('&show=all&sort=job&direction=desc');
 
   expect(titles()).toEqual([SAVED.title, REJECTED.title, OFFERED.title]);
 });
@@ -93,7 +93,7 @@ test.each([
   ['open', REJECTED, 'No open applications.'],
 ])('says when none are %s', async (show, job, message) => {
   serveJobs([job]);
-  renderApp(`/applications?show=${show}`);
+  renderApp(`/applications?view=table&show=${show}`);
 
   expect(await screen.findByText(message)).toBeInTheDocument();
 });
@@ -105,8 +105,8 @@ test('shows a change made on an application’s page', async () => {
   await waitFor(() => expect(button('Accepted')).toHaveAttribute('aria-current', 'step'));
 
   await userEvent.click(screen.getByRole('link', { name: 'Applications' }));
+  await userEvent.click(await screen.findByRole('link', { name: 'Table' }));
 
-  await screen.findByRole('table');
   await waitFor(() =>
     expect(screen.getByRole('row', { name: new RegExp(SAVED.title) })).toHaveTextContent(
       'Accepted',
@@ -118,7 +118,7 @@ describe('when the applications cannot be fetched', () => {
   test('explains the problem and recovers', async () => {
     serveJobs([SAVED]);
     server.use(http.get(APPLICATIONS_PATH, databaseProblem, { once: true }));
-    renderApp('/applications');
+    renderApp('/applications?view=table');
     expect(await screen.findByRole('alert')).toHaveTextContent('Pathly can’t reach its database');
 
     await userEvent.click(button('Try again'));

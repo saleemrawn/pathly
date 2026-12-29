@@ -1,8 +1,11 @@
 import type { ApplicationSummary } from '@pathly/shared';
 import { useNavigate, useSearchParams } from 'react-router';
 import { LinkButton, Page, QueryGate } from '@/shared/ui';
+import { readLayout } from '../boardView';
 import { ApplicationTable } from '../components/ApplicationTable';
+import { Board } from '../components/Board';
 import { FilterLinks } from '../components/FilterLinks';
+import { LayoutLinks } from '../components/LayoutLinks';
 import { useApplications } from '../queries';
 import {
   filterApplications,
@@ -28,7 +31,7 @@ function NoApplications() {
   );
 }
 
-function Applications({ applications }: { applications: readonly ApplicationSummary[] }) {
+function SortedTable({ applications }: { applications: readonly ApplicationSummary[] }) {
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const view = readView(params);
@@ -51,7 +54,22 @@ function Applications({ applications }: { applications: readonly ApplicationSumm
   );
 }
 
-/** Every application, in a table that can be sorted (SPEC.md section 6.1). */
+function Applications({ applications }: { applications: readonly ApplicationSummary[] }) {
+  const [params] = useSearchParams();
+  const layout = readLayout(params);
+  return (
+    <>
+      <LayoutLinks layout={layout} />
+      {layout === 'board' ? (
+        <Board applications={applications} />
+      ) : (
+        <SortedTable applications={applications} />
+      )}
+    </>
+  );
+}
+
+/** Every application, on a board or in a table that can be sorted (SPEC.md section 6.1). */
 export function ApplicationsPage() {
   return (
     <QueryGate query={useApplications()}>

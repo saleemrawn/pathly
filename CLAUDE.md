@@ -57,11 +57,12 @@ Every record belongs to a `Workspace`, and every query must be limited to one. J
 - A page joins the menu by being added to `app/navItems.ts`, and only once its first feature exists.
 - Fetch through `getJson` in `shared/api/client.ts` with a shared Zod schema, inside a TanStack Query hook, and save with `sendJson` or `sendDelete`. Every failure is an `ApiError` with a code.
 - Jobs and applications show parts of each other, so a change to one must refresh the other's queries, whose root keys are in `shared/api/queryKeys.ts`. The `applications` feature imports from `jobs`, never the reverse.
+- The board shows its changes before the server answers. It lays the pending ones over the list (`usePendingBoardChanges`) and never writes a guess to the query cache, so a failed move undoes itself.
 - Show fetched data through `QueryGate`, which handles the loading, problem and "not found" screens.
 - Forms use `react-hook-form` with a Zod schema that turns the typed text into the shared input type (`features/jobs/jobForm.ts`), and `useUnsavedChanges`.
 - Wrap each page in `Page`, which sets its heading and the browser tab's title.
 - Colours are roles defined in `index.css` (`bg-surface`, `text-ink-muted`), which switch with the system's light or dark setting. Don't use `dark:` or Tailwind's own palette.
-- The content security policy forbids inline scripts, inline styles and `eval`. `main.tsx` must import `configureZod` first, because Zod otherwise tries `eval` when a schema is created.
+- The content security policy forbids inline scripts, inline styles and `eval`, so a library that adds its own `<style>` element will not work. That is why the board uses Pragmatic Drag and Drop. `main.tsx` must import `configureZod` first, because Zod otherwise tries `eval` when a schema is created.
 
 ## Version constraints
 
