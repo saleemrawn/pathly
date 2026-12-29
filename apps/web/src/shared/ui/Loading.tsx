@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { usePageTitle } from '@/shared/ui';
+import { usePageTitle } from './usePageTitle';
 
 /** Most loads are quicker than this, and a message would only flash. */
 const MESSAGE_DELAY_MS = 300;

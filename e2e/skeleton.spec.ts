@@ -1,12 +1,10 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { expectAccessible } from './accessibility';
 import { E2E_PORT } from './env';
-
-const WCAG_AA = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
 const home = (page: Page) => page.getByRole('heading', { level: 1, name: 'Home' });
 
-test('opens an empty Home page with a menu that lists only Home', async ({ page }) => {
+test('opens an empty Home page with a menu that lists the pages built so far', async ({ page }) => {
   const problems: string[] = [];
   page.on('console', (message) => {
     if (message.type() === 'error' || message.type() === 'warning') problems.push(message.text());
@@ -17,8 +15,8 @@ test('opens an empty Home page with a menu that lists only Home', async ({ page 
 
   await expect(home(page)).toBeVisible();
   await expect(page.getByText('Nothing needs your attention')).toBeVisible();
-  const links = page.getByRole('navigation', { name: 'Main' }).getByRole('link');
-  await expect(links).toHaveText(['Home']);
+  const menu = page.getByRole('navigation', { name: 'Main' }).getByRole('list');
+  await expect(menu.getByRole('link')).toHaveText(['Home', 'All postings']);
   expect(problems).toEqual([]);
 });
 
@@ -90,14 +88,12 @@ for (const colorScheme of ['light', 'dark'] as const) {
     ] as const) {
       await page.goto(path);
       await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible();
-      const { violations } = await new AxeBuilder({ page }).withTags(WCAG_AA).analyze();
-      expect(violations).toEqual([]);
+      await expectAccessible(page);
     }
 
     await page.route('**/api/workspace', (route) => route.abort());
     await page.goto('/');
     await expect(page.getByRole('alert')).toBeVisible();
-    const { violations } = await new AxeBuilder({ page }).withTags(WCAG_AA).analyze();
-    expect(violations).toEqual([]);
+    await expectAccessible(page);
   });
 }

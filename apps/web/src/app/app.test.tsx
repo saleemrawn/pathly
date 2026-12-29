@@ -8,14 +8,16 @@ import { breakDatabase, server, WORKSPACE_PATH } from '@/test/server';
 const findHome = () => screen.findByRole('heading', { level: 1, name: 'Home' });
 
 describe('navigation', () => {
-  test('lists only the pages that exist: Home', async () => {
+  test('lists only the pages that exist: Home and All postings', async () => {
     renderApp();
     await findHome();
 
-    const links = within(screen.getByRole('navigation', { name: 'Main' })).getAllByRole('link');
+    const menu = within(screen.getByRole('navigation', { name: 'Main' })).getByRole('list');
+    const links = within(menu).getAllByRole('link');
 
-    expect(links.map((link) => link.textContent)).toEqual(['Home']);
+    expect(links.map((link) => link.textContent)).toEqual(['Home', 'All postings']);
     expect(links[0]).toHaveAttribute('aria-current', 'page');
+    expect(links[1]).not.toHaveAttribute('aria-current');
   });
 
   test('offers keyboard users a way past the menu', async () => {

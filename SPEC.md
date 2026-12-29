@@ -67,7 +67,7 @@ Job discovery is the standout feature. When effort has to be traded between area
 1. The owner opens the app and uploads a CV (PDF or DOCX, up to 5 MB), or fills in a form.
 2. AI extracts work history, achievements, skills, education and links.
 3. The owner corrects the result. Nothing is used for matching until they confirm it.
-4. The owner sets search preferences: job titles, seniority, places, remote eligibility, time zones, minimum salary and currency, work authorisation, required and excluded keywords, and excluded companies.
+4. The owner sets search preferences: job titles, experience level, places, remote eligibility, time zones, minimum salary and currency, work authorisation, required and excluded keywords, and excluded companies.
 
 The confirmed profile is the only source of facts about the owner. The uploaded file is deleted after extraction. Without AI, the app shows the CV's text beside the form for copying.
 
@@ -156,10 +156,11 @@ Rules for every adapter:
 - For other links, the app fetches the page once and looks for standard `JobPosting` data embedded in it.
 - If that fails, or the site prohibits automated reading (including LinkedIn and Indeed), the app asks the owner to paste the text, and AI extracts the fields.
 - The owner checks the extracted fields before saving. Postings added this way skip the filters and are scored immediately.
+- A job can also be entered in a form. Only its title and company are required.
 
 ### 4.3 Common format
 
-Title, company, description, locations, work arrangement (remote, hybrid, on-site or unknown), remote eligibility, employment type, seniority, salary range with currency and period, date posted, apply link, source, and the source's own ID.
+Title, company, description, locations, work arrangement (remote, hybrid, on-site or unknown), remote eligibility, employment type, experience level, salary range with currency and period, date posted, apply link, source, and the source's own ID.
 
 Missing information is stored as unknown and never guessed. A salary estimated by a source is labelled as an estimate.
 
@@ -177,7 +178,7 @@ If a posting disappears from two successful fetches in a row of a source that re
 
 ### 4.6 Filters
 
-Filters run before any AI call: excluded companies and keywords, required keywords, job title, seniority, location and remote eligibility, work authorisation, minimum salary, and age (30 days by default).
+Filters run before any AI call: excluded companies and keywords, required keywords, job title, experience level, location and remote eligibility, work authorisation, minimum salary, and age (30 days by default).
 
 A posting is removed only when it clearly breaks a rule. If the information is missing, the posting passes and the gap is shown.
 
@@ -188,7 +189,7 @@ AI, whether built in or a connected agent, rates each remaining posting from 0 t
 | Part                  | Default weight |
 | --------------------- | -------------- |
 | Skills and experience | 45%            |
-| Seniority             | 25%            |
+| Experience level      | 25%            |
 | Stated preferences    | 20%            |
 | Industry or domain    | 10%            |
 
@@ -401,7 +402,7 @@ Assumptions, as input and output tokens: scoring 3,500 and 1,000; extraction 800
 | AI call                                     | Purpose, provider, model, effort, tokens, cost and result                                   |
 | Agent connection, agent submission          | Access tokens, and what each agent sent, with its approval status                           |
 
-Jobs that were never saved are deleted 60 days after closing or going stale.
+Jobs that were never saved are deleted 60 days after closing or going stale. A job that the owner deletes is hidden everywhere, but its record is kept. The app cannot restore it yet.
 
 ## 10. Security and privacy
 
@@ -452,7 +453,7 @@ If a feature proves too big to review in one sitting, it is split. The order can
 | Done | Feature                               | What the owner can check                                                                              |
 | ---- | ------------------------------------- | ----------------------------------------------------------------------------------------------------- |
 | ☑    | 1.1 App skeleton                      | One command starts the app; an empty home page opens in the browser, with a menu that lists only Home |
-| ☐    | 1.2 Add a job by form                 | Enter a job, see it in "All postings", open it and edit it                                            |
+| ☑    | 1.2 Add a job by form                 | Enter a job, see it in "All postings", open it, edit it and delete it                                 |
 | ☐    | 1.3 Applications and stages           | Save a job, move it through the stages, close and reopen it, sort the table                           |
 | ☐    | 1.4 Board                             | Move cards by dragging, keyboard and menu                                                             |
 | ☐    | 1.5 Timeline, notes and contacts      | See an application's history; add notes and people                                                    |

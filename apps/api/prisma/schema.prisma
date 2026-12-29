@@ -15,4 +15,66 @@ datasource db {
 model Workspace {
   id        String   @id @db.Uuid
   createdAt DateTime @default(now()) @db.Timestamptz(3)
+  jobs      Job[]
+}
+
+enum WorkArrangement {
+  remote
+  hybrid
+  onsite
+}
+
+enum EmploymentType {
+  fullTime
+  partTime
+  contract
+  temporary
+  internship
+}
+
+enum ExperienceLevel {
+  intern
+  junior
+  mid
+  senior
+  lead
+  manager
+  executive
+}
+
+enum SalaryPeriod {
+  hour
+  day
+  week
+  month
+  year
+}
+
+/// One real vacancy. Null, or an empty list, means the posting does not say (SPEC.md section 4.2).
+model Job {
+  id                String           @id @default(uuid(7)) @db.Uuid
+  workspaceId       String           @db.Uuid
+  workspace         Workspace        @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  title             String
+  company           String
+  description       String?
+  locations         String[]
+  /// Where a remote worker may live.
+  remoteEligibility String[]
+  workArrangement   WorkArrangement?
+  employmentType    EmploymentType?
+  experienceLevel         ExperienceLevel?
+  salaryMin         Decimal?         @db.Decimal(12, 2)
+  salaryMax         Decimal?         @db.Decimal(12, 2)
+  /// An ISO 4217 code, such as EUR.
+  salaryCurrency    String?
+  salaryPeriod      SalaryPeriod?
+  postedOn          DateTime?        @db.Date
+  applyUrl          String?
+  createdAt         DateTime         @default(now()) @db.Timestamptz(3)
+  updatedAt         DateTime         @updatedAt @db.Timestamptz(3)
+  /// Set when the user deletes the job, which hides it everywhere. The row is kept.
+  deletedAt         DateTime?        @db.Timestamptz(3)
+
+  @@index([workspaceId, createdAt])
 }

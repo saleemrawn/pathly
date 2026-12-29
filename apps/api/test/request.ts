@@ -10,3 +10,9 @@ export const get = (path: string, app: Express = createApp()) =>
 
 export const post = (path: string, app: Express = createApp()) =>
   request(app).post(path).set('Host', HOST);
+
+export const put = (path: string, app: Express = createApp()) =>
+  request(app).put(path).set('Host', HOST);
+
+export const del = (path: string, app: Express = createApp()) =>
+  request(app).delete(path).set('Host', HOST);

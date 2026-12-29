@@ -5,12 +5,16 @@ import { errorHandler, notFoundHandler } from './core/middleware/errorHandler.js
 import { localOnly, sameSiteOnly } from './core/middleware/localOnly.js';
 import { webApp } from './core/middleware/webApp.js';
 import { healthRouter } from './features/health/index.js';
+import { jobsRouter } from './features/jobs/index.js';
 import { workspaceRouter } from './features/workspace/index.js';
 
 interface AppOptions {
   /** The folder of the built web app. Left out in development, when Vite serves it. */
   webDir?: string;
 }
+
+/** Room for the longest job description, even where each character takes several bytes. */
+const MAX_JSON_SIZE = '500kb';
 
 const securityHeaders: RequestHandler = helmet({
   contentSecurityPolicy: {
@@ -36,8 +40,9 @@ const noStore: RequestHandler = (_req, res, next) => {
 export function createApp({ webDir }: AppOptions = {}): Express {
   const api = express
     .Router()
-    .use(noStore, sameSiteOnly, express.json())
+    .use(noStore, sameSiteOnly, express.json({ limit: MAX_JSON_SIZE }))
     .use('/health', healthRouter)
+    .use('/jobs', jobsRouter)
     .use('/workspace', workspaceRouter)
     .use(notFoundHandler);
 

@@ -1,6 +1,7 @@
+import { Plus } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router';
-import { Logo } from '@/shared/ui';
+import { LinkButton, Logo } from '@/shared/ui';
 import { classNames } from '@/shared/utils/classNames';
 import { focusMain, MAIN_ID } from '@/shared/utils/focusMain';
 import { NAV_ITEMS } from './navItems';
@@ -15,6 +16,15 @@ function useFocusOnNavigation(): void {
     previousPathname.current = pathname;
     focusMain();
   }, [pathname]);
+}
+
+function AddJobLink({ className }: { className?: string }) {
+  return (
+    <LinkButton to="/postings/new" className={className}>
+      <Plus className="size-5 shrink-0" aria-hidden="true" />
+      Add job
+    </LinkButton>
+  );
 }
 
 function MainMenu() {
@@ -62,8 +72,10 @@ export function AppLayout() {
         Skip to content
       </a>
 
-      <header className="px-5 pt-5 md:hidden">
+      {/* Stays in view on a phone, so that a job can be added from anywhere on a page. */}
+      <header className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-canvas px-5 py-3 md:hidden">
         <Logo />
+        <AddJobLink />
       </header>
 
       <nav
@@ -77,13 +89,16 @@ export function AppLayout() {
         <div className="hidden px-3 pt-2 pb-6 md:block">
           <Logo />
         </div>
+        <div className="hidden pb-4 md:block">
+          <AddJobLink className="w-full" />
+        </div>
         <MainMenu />
       </nav>
 
       <main
         id={MAIN_ID}
         tabIndex={-1}
-        className="mx-auto w-full max-w-5xl px-5 pt-6 pb-28 outline-none md:px-10 md:py-10"
+        className="mx-auto w-full max-w-5xl min-w-0 px-5 pt-6 pb-28 outline-none md:px-10 md:py-10"
       >
         <Outlet />
       </main>
